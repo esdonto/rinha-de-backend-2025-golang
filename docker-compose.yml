@@ -1,0 +1,19 @@
+services:
+    my-api:
+        image: esdonto/rinha-back-2025
+        command: go run .
+        ports:
+            - "9999:9999"
+            #- "8001:8001"
+            #- "8002:8002"
+            #- "8080:8080"
+        networks:
+            - payment-processor
+        deploy:
+            resources:
+                limits:
+                    cpus: "1.5"
+                    memory: "350MB"
+networks:
+    payment-processor:
+        external: true
